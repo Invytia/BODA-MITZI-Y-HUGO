@@ -53,6 +53,7 @@
         .fade-in-up { transform: translateY(36px); transition: opacity 1.2s cubic-bezier(.22,1,.36,1), transform 1.2s cubic-bezier(.22,1,.36,1); }
         .scale-in { transform: scale(.92); transition: opacity 1.4s cubic-bezier(.22,1,.36,1), transform 1.4s cubic-bezier(.22,1,.36,1); }
         .fade-in-left { transform: translateX(-36px); transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1); }
+        .fade-in-right { transform: translateX(36px); transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1); }
         .anim-el.visible { opacity: 1; transform: none; }
 
         @keyframes pulseText { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
@@ -124,6 +125,7 @@
         .block { position: relative; padding: 52px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
         .block > * { position: relative; z-index: 2; width: 100%; }
         .block.cafe { background: linear-gradient(165deg, #9A7A62 0%, #7C5E48 55%, #6A4E3B 100%); color: var(--ivory); }
+        .block.night { background: radial-gradient(circle at 50% 20%, #4A3628 0%, #3B2A20 60%, #30221A 100%); color: var(--beige); }
         .block.beige { background: var(--beige); }
         .block.ivory { background: var(--ivory); }
 
@@ -141,8 +143,9 @@
 
         .divider { display: flex; align-items: center; justify-content: center; margin: 22px 0; color: var(--gold); opacity: .9; }
         .divider::before, .divider::after { content: ""; height: 1px; flex: 0 1 64px; background: var(--gold); margin: 0 14px; opacity: .55; }
-        .block.cafe .divider { color: var(--gold-light); }
-        .block.cafe .divider::before, .block.cafe .divider::after { background: var(--gold-light); }
+        .block.cafe .divider, .block.night .divider { color: var(--gold-light); }
+        .block.cafe .divider::before, .block.cafe .divider::after,
+        .block.night .divider::before, .block.night .divider::after { background: var(--gold-light); }
 
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%;
@@ -167,8 +170,14 @@
         .hero .date-line { font-family: var(--font-title); font-size: 1.5rem; letter-spacing: 6px; margin-top: 34px; color: var(--gold-light); }
         .hero-frame { position: absolute; inset: 14px; border: 1px solid rgba(228,207,160,.45); z-index: 1; pointer-events: none; }
 
-        .monogram { font-family: var(--font-title); font-size: 3.2rem; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0 22px; }
-        .monogram i { display: block; width: 1px; height: 54px; background: var(--gold); }
+        /* Monograma en placa ivory (el PNG tiene fondo blanco, se funde con el ivory) */
+        .block > .mono-plate {
+            width: min(250px, 78%); margin: 22px auto 8px; padding: 16px 14px; background: var(--ivory);
+            border: 1px solid var(--gold-light); outline: 1px solid rgba(228,207,160,.5); outline-offset: 5px;
+            box-shadow: 0 12px 28px rgba(0,0,0,.28);
+        }
+        .mono-plate img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+
         .welcome { font-style: italic; font-size: .98rem; line-height: 1.75; max-width: 340px; margin: 0 auto; }
 
         .photo {
@@ -186,6 +195,9 @@
         .parents-group h4 { font-family: var(--font-sans); font-size: .7rem; letter-spacing: 3px; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; font-weight: 600; }
         .parents-group p { font-size: 1rem; line-height: 1.7; font-style: italic; color: var(--ink); }
 
+        /* Cruz en memoria */
+        .cross { display: inline-block; width: .62em; height: .88em; margin-left: .5em; color: var(--gold); vertical-align: -.08em; }
+
         /* ===== Fecha, calendario, contador ===== */
         .save-title { font-family: var(--font-sans); font-size: .78rem; letter-spacing: 5px; color: var(--gold-light); }
         .save-day { font-family: var(--font-title); font-size: 1.1rem; letter-spacing: 8px; margin-top: 6px; text-transform: uppercase; }
@@ -199,12 +211,6 @@
         .cal-day.hl { position: relative; font-weight: 700; color: var(--cafe-deep); opacity: 1; z-index: 1; }
         .cal-day.hl::before { content: "\f004"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.3rem; color: var(--gold-light); z-index: -1; }
 
-        .timer { margin-top: 30px; padding: 26px 0 8px; border-top: 1px solid rgba(228,207,160,.4); }
-        .timer .faltan { font-family: var(--font-script); font-size: 2.2rem; color: var(--gold-light); margin-bottom: 14px; }
-        #countdown-timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-family: var(--font-sans); }
-        .tbox { border: 1px solid rgba(228,207,160,.45); padding: 14px 4px 10px; background: rgba(255,255,255,.06); }
-        .tbox b { display: block; font-family: var(--font-title); font-size: 1.9rem; font-weight: 400; line-height: 1; color: var(--ivory); margin-bottom: 6px; }
-        .tbox span { font-size: .56rem; letter-spacing: 2px; color: var(--gold-light); }
         .gran-dia { font-family: var(--font-title); font-size: 1.8rem; color: var(--gold-light); padding: 10px 0; }
 
         /* ===== Lugares ===== */
@@ -219,15 +225,18 @@
         .map-box { width: 100%; height: 210px; border: 1px solid #E3D9C6; overflow: hidden; filter: sepia(.25) saturate(.9); }
         .map-box iframe { width: 100%; height: 100%; border: 0; }
 
-        /* ===== Itinerario ===== */
-        .timeline { width: 100%; text-align: left; position: relative; padding: 6px 4px; }
-        .timeline::before { content: ''; position: absolute; left: 22px; top: 18px; bottom: 18px; width: 1px; background: rgba(184,146,74,.5); }
-        .t-item { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 30px; position: relative; }
-        .t-item:last-child { margin-bottom: 0; }
-        .t-icon { flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: .9rem; box-shadow: 0 0 0 6px var(--beige); z-index: 2; }
-        .t-time { font-family: var(--font-sans); font-weight: 600; font-size: .9rem; color: var(--gold); letter-spacing: 2px; }
-        .t-event { font-family: var(--font-title); font-size: 1.25rem; color: var(--ink); margin-top: 2px; }
-        .t-note { font-family: var(--font-sans); font-size: .66rem; letter-spacing: 1.5px; color: var(--cafe); margin-top: 3px; text-transform: uppercase; }
+        /* ===== Itinerario (estilo timeline ilustrado) ===== */
+        .tl-title { font-family: var(--font-script); font-size: 4rem; line-height: 1; color: var(--beige); margin: 6px 0 10px; font-weight: 400; }
+        .tl-flow { width: 100%; display: flex; flex-direction: column; margin-top: 18px; }
+        .tl-item { display: flex; align-items: center; gap: 14px; max-width: 90%; }
+        .tl-item.left { align-self: flex-start; text-align: left; }
+        .tl-item.right { align-self: flex-end; flex-direction: row-reverse; text-align: right; }
+        .tl-icon { flex: 0 0 84px; width: 84px; height: 84px; }
+        .tl-icon svg { width: 100%; height: 100%; display: block; fill: none; stroke: var(--beige); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .tl-time { font-family: var(--font-body); font-size: 1.2rem; letter-spacing: 3px; color: var(--beige); text-transform: uppercase; }
+        .tl-event { font-family: var(--font-body); font-size: .92rem; letter-spacing: 2.5px; color: var(--gold-light); text-transform: uppercase; margin-top: 4px; line-height: 1.5; }
+        .tl-swirl { width: 100%; height: 54px; display: block; margin: 0; fill: none; stroke: var(--beige); stroke-width: 1.8; stroke-linecap: round; opacity: .95; }
+        .tl-swirl.flip { transform: scaleX(-1); }
 
         /* ===== Hospedaje ===== */
         .hotel { display: flex; align-items: center; gap: 16px; text-align: left; background: #fff; border: 1px solid rgba(184,146,74,.25); padding: 16px 18px; margin-bottom: 12px; transition: transform .3s, box-shadow .3s; }
@@ -243,11 +252,11 @@
         .gallery .photo.wide { grid-column: span 2; height: 290px; }
 
         /* ===== Vestimenta ===== */
-        .swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 16px; margin: 26px 0 8px; }
-        .sw { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 62px; }
-        .sw-dot { position: relative; width: 50px; height: 50px; border-radius: 50%; border: 2px solid rgba(251,248,241,.85); box-shadow: 0 4px 10px rgba(0,0,0,.25); }
-        .sw-dot::after { content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; background: #fff; transform: rotate(45deg); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
-        .sw span { font-family: var(--font-sans); font-size: .58rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
+        .swatches { display: flex; flex-wrap: nowrap; justify-content: center; gap: 14px; margin: 22px 0 6px; }
+        .sw { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 56px; }
+        .sw-dot { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(251,248,241,.85); box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+        .sw-dot::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; background: #fff; transform: rotate(45deg); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+        .sw span { font-family: var(--font-sans); font-size: .62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light); }
 
         /* ===== Regalos ===== */
         .gift-card { background: #fff; border: 1px solid rgba(184,146,74,.3); padding: 28px 22px; margin-top: 8px; box-shadow: 0 8px 24px rgba(59,42,32,.07); }
@@ -303,9 +312,9 @@
         .column { box-shadow: 0 26px 60px rgba(59,42,32,.16); }
         .block { padding: 66px 32px; }
 
-        /* Marco fino dorado en los bloques café */
+        /* Marco fino dorado en los bloques café y noche */
         .hero-frame { display: none; }
-        .block.cafe::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(228,207,160,.42); z-index: 1; pointer-events: none; }
+        .block.cafe::before, .block.night::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(228,207,160,.42); z-index: 1; pointer-events: none; }
 
         .eyebrow { font-size: .8rem; letter-spacing: 6px; }
         .sec-title { font-size: 2.15rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 12px; line-height: 1.25; }
@@ -315,7 +324,6 @@
         .hero .names { font-size: clamp(4.2rem, 14vw, 5.6rem); }
         .hero .full-names { font-size: .78rem; letter-spacing: 3.5px; line-height: 2.1; }
         .hero .date-line { font-size: 1.8rem; letter-spacing: 7px; }
-        .monogram { font-size: 3.6rem; }
         .welcome { font-size: 1.12rem; line-height: 1.9; max-width: 390px; }
 
         .script-title { font-size: 2.7rem; }
@@ -338,20 +346,10 @@
         .venue-time small { font-size: .72rem; }
         .map-box { height: 230px; }
 
-        .t-icon { flex-basis: 44px; height: 44px; font-size: 1.05rem; }
-        .timeline::before { left: 26px; }
-        .t-time { font-size: 1.05rem; }
-        .t-event { font-size: 1.5rem; line-height: 1.25; }
-        .t-note { font-size: .76rem; }
-
         .hotel { padding: 20px 22px; }
         .hotel .ico { flex-basis: 50px; height: 50px; font-size: 1.25rem; }
         .hotel h4 { font-size: 1.3rem; }
         .hotel a { font-size: .74rem; }
-
-        .sw { width: 72px; }
-        .sw-dot { width: 56px; height: 56px; }
-        .sw span { font-size: .7rem; }
 
         .gift-card h3 { font-size: 1.7rem; }
         .gift-card p.small { font-size: 1.02rem; }
@@ -377,10 +375,10 @@
         /* Cuenta atrás: sección propia, sin cajas */
         .cd { padding: 76px 24px; }
         .cd .faltan { font-family: var(--font-script); font-size: 3.4rem; color: var(--gold); margin: 6px 0 28px; line-height: 1; }
-        .cd #countdown-timer { max-width: 420px; margin: 0 auto; gap: 0; padding: 30px 0; border-top: 1px solid rgba(184,146,74,.55); border-bottom: 1px solid rgba(184,146,74,.55); }
+        .cd #countdown-timer { display: grid; grid-template-columns: repeat(4, 1fr); font-family: var(--font-sans); max-width: 420px; margin: 0 auto; gap: 0; padding: 30px 0; border-top: 1px solid rgba(184,146,74,.55); border-bottom: 1px solid rgba(184,146,74,.55); }
         .cd .tbox { border: none; background: none; padding: 0 4px; border-right: 1px solid rgba(184,146,74,.35); }
         .cd .tbox:last-child { border-right: none; }
-        .cd .tbox b { font-size: 3.2rem; color: var(--ink); margin-bottom: 10px; }
+        .cd .tbox b { display: block; font-family: var(--font-title); font-weight: 400; line-height: 1; font-size: 3.2rem; color: var(--ink); margin-bottom: 10px; }
         .cd .tbox span { font-size: .72rem; letter-spacing: 3px; color: var(--gold); font-weight: 600; }
         .cd .gran-dia { color: var(--gold); font-size: 2.2rem; }
         .cd-note { font-style: italic; margin-top: 26px; font-size: 1.1rem; }
@@ -403,6 +401,15 @@
     </style>
 </head>
 <body>
+
+    <!-- Símbolo de cruz (se reutiliza con <use href="#cruz">) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="cruz" viewBox="0 0 20 28">
+            <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <path d="M10 2.5v23M3.5 9.5h13M8.2 2.5h3.6M8.2 25.5h3.6M3.5 8v3M16.5 8v3"/>
+            </g>
+        </symbol>
+    </svg>
 
     <!-- AUDIO DE FONDO: Cheek to Cheek - Ella Fitzgerald (subir a assets/song.mp3) -->
     <audio id="bg-audio" loop>
@@ -441,14 +448,18 @@
                     <div class="hero-frame"></div>
                     <p class="eyebrow anim-el fade-in-up">¡Nos casamos!</p>
                     <h1 class="names anim-el scale-in" style="transition-delay:.2s;">Mitzi<span class="amp">&amp;</span>Hugo</h1>
-                    <div class="divider anim-el fade-in-up" style="transition-delay:.3s;"><i class="fa-solid fa-ring" style="font-size:.9rem;"></i></div>
+
+                    <!-- MONOGRAMA (assets/monograma.png) -->
+                    <div class="mono-plate anim-el scale-in" style="transition-delay:.3s;">
+                        <img src="assets/monograma.png" alt="Monograma M&amp;H" onerror="this.parentNode.remove()">
+                    </div>
+
                     <p class="full-names anim-el fade-in-up" style="transition-delay:.4s;">Mitzi Guadalupe Madrigal Altunar<br>&amp;<br>Hugo Alberto Gallegos Miranda</p>
                     <p class="date-line anim-el fade-in-up" style="transition-delay:.5s;">13 · 02 · 2027</p>
                 </section>
 
                 <!-- INTRO + FOTO 1 -->
                 <section class="block ivory" style="padding-bottom:40px;">
-                    <div class="monogram anim-el fade-in-up">M<i></i>H</div>
                     <p class="welcome anim-el fade-in-up" style="transition-delay:.1s;">
                         Con mucha ilusión queremos compartir contigo uno de los días más importantes de nuestras vidas. Después de tantos momentos compartidos, ha llegado el momento de celebrar nuestro amor y comenzar un nuevo capítulo juntos.<br><br>Será un honor contar con tu presencia.
                     </p>
@@ -470,14 +481,15 @@
                             <p>Rosa Miranda Gutiérrez<br>Edis Gallegos Baeza</p>
                         </div>
                         <div class="divider"><i class="fa-solid fa-heart" style="font-size:.7rem;"></i></div>
+                        <!-- EN MEMORIA: reemplaza [Apellidos] por los apellidos completos -->
                         <div class="parents-group" style="margin-bottom:0;">
-                            <h4>Padrinos</h4>
-                            <p>Tanya Guadalupe Crivelli Altunar<br>Adrián López Torres</p>
+                            <h4>En nuestro corazón</h4>
+                            <p>Norma [Apellidos]<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg><br>Amadeo [Apellidos]<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg></p>
                         </div>
                     </div>
                 </section>
 
-                <!-- FECHA + CALENDARIO + CONTADOR -->
+                <!-- FECHA + CALENDARIO -->
                 <section class="block cafe">
                     <div class="anim-el fade-in-up">
                         <p class="save-title">RESERVA LA FECHA</p>
@@ -496,7 +508,7 @@
                     <button onclick="downloadICS()" class="btn anim-el fade-in-up" style="margin-top:30px;"><i class="fa-regular fa-calendar-plus"></i> Agregar al calendario</button>
                 </section>
 
-                <!-- CUENTA ATRÁS (sección propia, fuera de la caja del calendario) -->
+                <!-- CUENTA ATRÁS -->
                 <section class="block ivory cd">
                     <p class="eyebrow anim-el fade-in-up">Cuenta regresiva</p>
                     <p class="faltan anim-el fade-in-up" style="transition-delay:.1s;">Faltan</p>
@@ -506,7 +518,7 @@
                         <div class="tbox"><b id="minutos">00</b><span>MIN</span></div>
                         <div class="tbox"><b id="segundos">00</b><span>SEG</span></div>
                     </div>
-                    <p class="cd-note anim-el fade-in-up" style="transition-delay:.3s;">para el día más especial de nuestras vidas</p>
+                    <p class="cd-note anim-el fade-in-up" style="transition-delay:.3s;">Para el día más especial de nuestras vidas</p>
                 </section>
             </div>
 
@@ -556,25 +568,141 @@
                     </div>
                 </section>
 
-                <!-- ITINERARIO -->
-                <section class="block beige">
-                    <p class="eyebrow anim-el fade-in-up">Programa</p>
-                    <h2 class="sec-title shine anim-el fade-in-up">Itinerario</h2>
-                    <div class="divider anim-el fade-in-up"><i class="fa-regular fa-clock" style="font-size:.9rem;"></i></div>
+                <!-- ITINERARIO (estilo timeline ilustrado) -->
+                <section class="block night">
+                    <p class="eyebrow anim-el fade-in-up" style="color:var(--gold-light);">Programa</p>
+                    <h2 class="tl-title anim-el scale-in" style="color:var(--beige);">Itinerario</h2>
 
-                    <div class="timeline">
-                        <div class="t-item anim-el fade-in-left" style="transition-delay:.1s;">
-                            <div class="t-icon"><i class="fa-solid fa-church"></i></div>
-                            <div><div class="t-time">17:30 HRS</div><div class="t-event">Misa</div><div class="t-note">Parroquia del Espíritu Santo</div></div>
+                    <div class="tl-flow">
+
+                        <!-- 1. Ceremonia religiosa -->
+                        <div class="tl-item left anim-el fade-in-left">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <path d="M50 6v14M44.5 11h11"/>
+                                    <path d="M37 38 50 22 63 38"/>
+                                    <path d="M39 38v26M61 38v26"/>
+                                    <path d="M46 54v-8a4 4 0 0 1 8 0v8z"/>
+                                    <path d="M39 64 16 68v20h68V68L61 64"/>
+                                    <path d="M43 88V76a7 7 0 0 1 14 0v12"/>
+                                    <path d="M26 76v6M74 76v6"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">4:00 PM</div><div class="tl-event">Ceremonia religiosa</div></div>
                         </div>
-                        <div class="t-item anim-el fade-in-left" style="transition-delay:.2s;">
-                            <div class="t-icon"><i class="fa-solid fa-ring"></i></div>
-                            <div><div class="t-time">19:00 HRS</div><div class="t-event">Ceremonia civil &amp; recepción</div><div class="t-note">Casa Nara</div></div>
+                        <svg class="tl-swirl anim-el fade-in-up" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 42C90 8 190 6 270 26S372 50 374 20C375 9 362 7 357 15"/></svg>
+
+                        <!-- 2. Cóctel -->
+                        <div class="tl-item right anim-el fade-in-right">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <path d="M26 30h48L50 62z"/>
+                                    <path d="M33 40h34"/>
+                                    <path d="M50 62v22M36 86q14-6 28 0"/>
+                                    <circle cx="58" cy="35" r="4"/>
+                                    <path d="M40 14 60 38"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">5:30 PM</div><div class="tl-event">Cóctel de bienvenida</div></div>
                         </div>
-                        <div class="t-item anim-el fade-in-left" style="transition-delay:.3s;">
-                            <div class="t-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
-                            <div><div class="t-time">20:10 HRS</div><div class="t-event">Celebración</div><div class="t-note">Casa Nara</div></div>
+                        <svg class="tl-swirl flip anim-el fade-in-up" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 42C90 8 190 6 270 26S372 50 374 20C375 9 362 7 357 15"/></svg>
+
+                        <!-- 3. Ceremonia civil -->
+                        <div class="tl-item left anim-el fade-in-left">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <circle cx="38" cy="68" r="19"/>
+                                    <circle cx="38" cy="68" r="15"/>
+                                    <circle cx="62" cy="68" r="19"/>
+                                    <circle cx="62" cy="68" r="15"/>
+                                    <path d="M50 41 42 33C38 29 42 22 47 24C49 25 50 27 50 27C50 27 51 25 53 24C58 22 62 29 58 33Z"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">6:00 PM</div><div class="tl-event">Ceremonia civil</div></div>
                         </div>
+                        <svg class="tl-swirl anim-el fade-in-up" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 42C90 8 190 6 270 26S372 50 374 20C375 9 362 7 357 15"/></svg>
+
+                        <!-- 4. Bienvenida -->
+                        <div class="tl-item right anim-el fade-in-right">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <rect x="42" y="12" width="16" height="36" rx="8"/>
+                                    <path d="M42 26h16M42 34h16"/>
+                                    <path d="M33 40v3a17 17 0 0 0 34 0v-3"/>
+                                    <path d="M50 60v22M36 84h28"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">7:00 PM</div><div class="tl-event">Bienvenida</div></div>
+                        </div>
+                        <svg class="tl-swirl flip anim-el fade-in-up" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 42C90 8 190 6 270 26S372 50 374 20C375 9 362 7 357 15"/></svg>
+
+                        <!-- 5. Vals de novios -->
+                        <div class="tl-item left anim-el fade-in-left">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <path d="M36 74V30l36-8v44"/>
+                                    <path d="M36 30l36-8v10l-36 8z"/>
+                                    <ellipse cx="30" cy="75" rx="7" ry="5" transform="rotate(-20 30 75)"/>
+                                    <ellipse cx="66" cy="67" rx="7" ry="5" transform="rotate(-20 66 67)"/>
+                                    <path d="M82 36c-3-4-8-1-6 3l6 6 6-6c2-4-3-7-6-3z" transform="translate(-6 -6)"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">7:10 PM</div><div class="tl-event">Vals de los novios</div></div>
+                        </div>
+                        <svg class="tl-swirl anim-el fade-in-up" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 42C90 8 190 6 270 26S372 50 374 20C375 9 362 7 357 15"/></svg>
+
+                        <!-- 6. Brindis -->
+                        <div class="tl-item right anim-el fade-in-right">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <g transform="rotate(15 36 60)">
+                                        <path d="M30 20H44L42 48Q37 56 32 48Z"/>
+                                        <path d="M37 55V82M29 84H45"/>
+                                    </g>
+                                    <g transform="translate(100 0) scale(-1 1) rotate(15 36 60)">
+                                        <path d="M30 20H44L42 48Q37 56 32 48Z"/>
+                                        <path d="M37 55V82M29 84H45"/>
+                                    </g>
+                                    <path d="M50 6v7M41 10l3 4M59 10l-3 4"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">7:15 PM</div><div class="tl-event">Brindis</div></div>
+                        </div>
+                        <svg class="tl-swirl flip anim-el fade-in-up" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 42C90 8 190 6 270 26S372 50 374 20C375 9 362 7 357 15"/></svg>
+
+                        <!-- 7. Cena -->
+                        <div class="tl-item left anim-el fade-in-left">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <circle cx="50" cy="52" r="23"/>
+                                    <circle cx="50" cy="52" r="15"/>
+                                    <path d="M13 28v13M18 28v13M23 28v13M13 41q5 6 10 0M18 47v33"/>
+                                    <path d="M84 28q9 13 0 27v25M84 28v27"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">7:40 PM</div><div class="tl-event">Cena</div></div>
+                        </div>
+                        <svg class="tl-swirl anim-el fade-in-up" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 42C90 8 190 6 270 26S372 50 374 20C375 9 362 7 357 15"/></svg>
+
+                        <!-- 8. Fin de la fiesta -->
+                        <div class="tl-item right anim-el fade-in-right">
+                            <div class="tl-icon">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <path d="M22 54Q22 42 30 38L38 26H62L70 38Q78 42 78 54V66H22Z"/>
+                                    <path d="M41 31H59L64 38H36Z"/>
+                                    <circle cx="30" cy="54" r="3"/>
+                                    <circle cx="70" cy="54" r="3"/>
+                                    <rect x="44" y="52" width="12" height="6" rx="1"/>
+                                    <path d="M20 62H80"/>
+                                    <path d="M30 66v6M70 66v6"/>
+                                    <path d="M40 66Q36 77 34 84M60 66Q64 77 66 84"/>
+                                    <rect x="30" y="84" width="8" height="10" rx="2"/>
+                                    <rect x="62" y="84" width="8" height="10" rx="2"/>
+                                </svg>
+                            </div>
+                            <div><div class="tl-time">2:00 AM</div><div class="tl-event">Fin de la fiesta</div></div>
+                        </div>
+
                     </div>
                 </section>
 
@@ -588,7 +716,7 @@
                 <!-- HOSPEDAJE -->
                 <section class="block beige">
                     <p class="eyebrow anim-el fade-in-up">Para invitados foráneos</p>
-                    <h2 class="sec-title shine anim-el fade-in-up">Hospedaje</h2>
+                    <h2 class="sec-title shine anim-el fade-in-up">Sugerencia de hospedaje</h2>
                     <div class="divider anim-el fade-in-up"><i class="fa-solid fa-bed" style="font-size:.9rem;"></i></div>
                     <p class="anim-el fade-in-up" style="font-size:1.05rem; margin-bottom:26px; font-style:italic;">Para tu comodidad, sugerimos las siguientes opciones:</p>
 
@@ -633,11 +761,11 @@
                 <!-- CÓDIGO DE VESTIMENTA -->
                 <section class="block cafe">
                     <p class="eyebrow anim-el fade-in-up">Código de vestimenta</p>
-                    <h2 class="anim-el scale-in" style="font-size:2.5rem; margin-top:10px; line-height:1.15;"><span class="shine">Colores reservados</span></h2>
+                    <h2 class="sec-title anim-el scale-in"><span class="shine">Etiqueta rigurosa</span></h2>
                     <div class="divider anim-el fade-in-up"><i class="fa-solid fa-shirt" style="font-size:.9rem;"></i></div>
-                    <p class="anim-el fade-in-up" style="font-style:italic; line-height:1.8; font-size:1.1rem;">Les pedimos amablemente evitar estos tonos, que hemos reservado para este día tan especial.</p>
+                    <p class="script-title anim-el fade-in-up" style="color:var(--gold-light); margin-bottom:12px; font-size:2.4rem;">Colores reservados</p>
+                    <p class="anim-el fade-in-up" style="font-style:italic; line-height:1.8; font-size:1.05rem;">Les pedimos amablemente evitar estos tonos, que hemos reservado para este día tan especial.</p>
                     <div class="swatches anim-el fade-in-up" style="transition-delay:.15s;">
-                        <div class="sw"><div class="sw-dot" style="background:#D4AF37;"></div><span>Dorado</span></div>
                         <div class="sw"><div class="sw-dot" style="background:#FFFFFF;"></div><span>Blanco</span></div>
                         <div class="sw"><div class="sw-dot" style="background:#C0C0C0;"></div><span>Plata</span></div>
                         <div class="sw"><div class="sw-dot" style="background:#E3D3B8;"></div><span>Beige</span></div>
