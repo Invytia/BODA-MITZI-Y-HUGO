@@ -93,13 +93,17 @@
             transform-origin: top; transition: transform .8s cubic-bezier(.4,0,.2,1);
             filter: drop-shadow(0 4px 6px rgba(0,0,0,.12));
         }
+        /* Sello del sobre con el monograma */
         .seal {
-            position: absolute; top: 122px; left: 50%; transform: translate(-50%, -50%); z-index: 5; width: 62px; height: 62px; border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #D9B66E, #A8803A 70%);
-            color: var(--cafe-deep); font-family: var(--font-title); font-size: 1.05rem; font-weight: 600;
-            display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.35);
+            position: absolute; top: 122px; left: 50%; transform: translate(-50%, -50%); z-index: 5;
+            width: 88px; height: 88px; border-radius: 50%;
+            background: var(--ivory); border: 2px solid var(--gold); outline: 1px solid rgba(184,146,74,.55); outline-offset: 3px;
+            color: var(--cafe-deep); font-family: var(--font-title); font-size: 1.15rem; font-weight: 600;
+            display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px;
+            box-shadow: 0 6px 14px rgba(0,0,0,.4);
             transition: opacity .3s ease;
         }
+        .seal img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
         .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; filter: none; }
         .envelope-wrapper.open .seal { opacity: 0; }
         .envelope-text { color: var(--gold-light); font-family: var(--font-sans); font-size: .8rem; letter-spacing: 5px; margin-top: 46px; text-transform: uppercase; animation: pulseText 2.5s infinite; }
@@ -169,14 +173,6 @@
         .hero .full-names { font-family: var(--font-sans); font-size: .62rem; letter-spacing: 3px; text-transform: uppercase; opacity: .8; line-height: 1.9; margin-top: 14px; }
         .hero .date-line { font-family: var(--font-title); font-size: 1.5rem; letter-spacing: 6px; margin-top: 34px; color: var(--gold-light); }
         .hero-frame { position: absolute; inset: 14px; border: 1px solid rgba(228,207,160,.45); z-index: 1; pointer-events: none; }
-
-        /* Monograma en placa ivory (el PNG tiene fondo blanco, se funde con el ivory) */
-        .block > .mono-plate {
-            width: min(250px, 78%); margin: 22px auto 8px; padding: 16px 14px; background: var(--ivory);
-            border: 1px solid var(--gold-light); outline: 1px solid rgba(228,207,160,.5); outline-offset: 5px;
-            box-shadow: 0 12px 28px rgba(0,0,0,.28);
-        }
-        .mono-plate img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 
         .welcome { font-style: italic; font-size: .98rem; line-height: 1.75; max-width: 340px; margin: 0 auto; }
 
@@ -260,6 +256,7 @@
 
         /* ===== Regalos ===== */
         .gift-card { background: #fff; border: 1px solid rgba(184,146,74,.3); padding: 28px 22px; margin-top: 8px; box-shadow: 0 8px 24px rgba(59,42,32,.07); }
+        .gift-card + .gift-card { margin-top: 22px; }
         .gift-card .ico { font-size: 1.8rem; color: var(--gold); margin-bottom: 10px; }
         .gift-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
         .gift-card p.small { font-size: .9rem; line-height: 1.6; }
@@ -428,7 +425,8 @@
         <div class="envelope-wrapper" onclick="openInvitation()">
             <div class="envelope-front"></div>
             <div class="envelope-flap"></div>
-            <div class="seal">M&amp;H</div>
+            <!-- SELLO CON MONOGRAMA (assets/monograma.png). Si no carga, muestra M&H -->
+            <div class="seal"><img src="assets/monograma.png" alt="Monograma M&amp;H" onerror="this.replaceWith(document.createTextNode('M&H'))"></div>
             <div class="envelope-body"></div>
         </div>
         <div class="envelope-text">Toca para abrir</div>
@@ -448,11 +446,6 @@
                     <div class="hero-frame"></div>
                     <p class="eyebrow anim-el fade-in-up">¡Nos casamos!</p>
                     <h1 class="names anim-el scale-in" style="transition-delay:.2s;">Mitzi<span class="amp">&amp;</span>Hugo</h1>
-
-                    <!-- MONOGRAMA (assets/monograma.png) -->
-                    <div class="mono-plate anim-el scale-in" style="transition-delay:.3s;">
-                        <img src="assets/monograma.png" alt="Monograma M&amp;H" onerror="this.parentNode.remove()">
-                    </div>
 
                     <p class="full-names anim-el fade-in-up" style="transition-delay:.4s;">Mitzi Guadalupe Madrigal Altunar<br>&amp;<br>Hugo Alberto Gallegos Miranda</p>
                     <p class="date-line anim-el fade-in-up" style="transition-delay:.5s;">13 · 02 · 2027</p>
@@ -476,15 +469,9 @@
                             <h4>Padres de la novia</h4>
                             <p>Guadalupe Altunar Méndez<br>Luis Felipe Madrigal Hernández</p>
                         </div>
-                        <div class="parents-group">
-                            <h4>Padres del novio</h4>
-                            <p>Rosa Miranda Gutiérrez<br>Edis Gallegos Baeza</p>
-                        </div>
-                        <div class="divider"><i class="fa-solid fa-heart" style="font-size:.7rem;"></i></div>
-                        <!-- EN MEMORIA -->
                         <div class="parents-group" style="margin-bottom:0;">
-                            <h4>En nuestro corazón</h4>
-                            <p>Norma Ruth Palacios Camacho<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg><br>Amadeo Lugo Pérez<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg></p>
+                            <h4>Padres del novio</h4>
+                            <p>Rosa Miranda Gutiérrez<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg><br>Edis Gallegos Baeza<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg></p>
                         </div>
                     </div>
                 </section>
@@ -780,7 +767,20 @@
                     <div class="divider anim-el fade-in-up"><i class="fa-solid fa-gift" style="font-size:.9rem;"></i></div>
                     <p class="anim-el fade-in-up" style="font-size:1.08rem; line-height:1.8;">El mejor regalo es tu presencia, pero si deseas tener un detalle adicional con nosotros, estas son nuestras opciones:</p>
 
+                    <!-- MESA DE REGALOS LIVERPOOL -->
                     <div class="gift-card anim-el fade-in-up" style="transition-delay:.1s;">
+                        <div class="ico"><i class="fa-solid fa-gifts"></i></div>
+                        <h3>Mesa de regalos</h3>
+                        <p class="small">Hemos creado nuestra mesa de regalos en Liverpool. Puedes consultarla con el siguiente número de evento:</p>
+                        <div class="bank">
+                            <p class="lbl">Liverpool · Número de evento</p>
+                            <p class="num" id="liverpool-num">60070121</p>
+                        </div>
+                        <button type="button" class="btn ghost" id="copy-liv-btn" onclick="copyText('liverpool-num','copy-liv-btn','Copiar número de evento')"><i class="fa-regular fa-copy"></i> Copiar número de evento</button>
+                    </div>
+
+                    <!-- LLUVIA DE SOBRES -->
+                    <div class="gift-card anim-el fade-in-up" style="transition-delay:.15s;">
                         <div class="ico"><i class="fa-regular fa-envelope"></i></div>
                         <h3>Lluvia de sobres</h3>
                         <p class="small">Habrá lluvia de sobres durante el evento. También puedes hacer tu aportación por transferencia:</p>
@@ -789,7 +789,7 @@
                             <p class="num" id="bank-num">4152 3136 9422 1503</p>
                             <p class="holder">Mitzi Guadalupe Madrigal Altunar</p>
                         </div>
-                        <button type="button" class="btn ghost" id="copy-btn" onclick="copyBank()"><i class="fa-regular fa-copy"></i> Copiar número</button>
+                        <button type="button" class="btn ghost" id="copy-btn" onclick="copyText('bank-num','copy-btn','Copiar número')"><i class="fa-regular fa-copy"></i> Copiar número</button>
                     </div>
                 </section>
 
@@ -934,11 +934,11 @@
         function closeLightbox() { $('lightbox').classList.remove('active'); }
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-        /* --- Copiar número bancario --- */
-        function copyBank() {
-            const num = $('bank-num').textContent.replace(/\s/g, '');
-            const btn = $('copy-btn');
-            const done = () => { btn.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!'; setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar número'; }, 2200); };
+        /* --- Copiar texto (número de tarjeta / número de evento) --- */
+        function copyText(srcId, btnId, label) {
+            const num = $(srcId).textContent.replace(/\s/g, '');
+            const btn = $(btnId);
+            const done = () => { btn.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!'; setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> ' + label; }, 2200); };
             if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(num).then(done).catch(done); }
             else { const t = document.createElement('textarea'); t.value = num; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); done(); }
         }
