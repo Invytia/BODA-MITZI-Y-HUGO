@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Boda de Mitzi y Hugo</title>
     <meta name="description" content="Mitzi y Hugo se casan el 13 de febrero de 2027. Te invitamos a celebrar con nosotros.">
     <meta name="theme-color" content="#7C5E48">
@@ -54,14 +54,18 @@
         .scale-in { transform: scale(.92); transition: opacity 1.4s cubic-bezier(.22,1,.36,1), transform 1.4s cubic-bezier(.22,1,.36,1); }
         .fade-in-left { transform: translateX(-36px); transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1); }
         .fade-in-right { transform: translateX(36px); transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1); }
-        .anim-el.visible { opacity: 1; transform: none; }
+        /* Aparición de secciones completas */
+        .sec-reveal { opacity: 0; transform: translateY(46px); transition: opacity 1.2s cubic-bezier(.22,1,.36,1), transform 1.2s cubic-bezier(.22,1,.36,1); }
+        .anim-el.visible, .sec-reveal.visible { opacity: 1; transform: none; filter: none; will-change: auto; }
 
         @keyframes pulseText { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
         @keyframes shineSweep { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
+        @media (hover: none) { .shine { animation: none; background-position: 50% center; } }
 
+        /* Si el celular tiene "reducir movimiento", se mantiene la aparición pero suave (solo fundido, sin desplazamiento) */
         @media (prefers-reduced-motion: reduce) {
-            .anim-el { opacity: 1 !important; transform: none !important; transition: none !important; }
-            * { animation: none !important; }
+            .anim-el, .sec-reveal { transform: none !important; filter: none !important; transition: opacity 1s ease !important; }
+            .shine { animation: none !important; }
         }
 
         /* ==========================================================================
@@ -176,14 +180,16 @@
 
         .welcome { font-style: italic; font-size: .98rem; line-height: 1.75; max-width: 340px; margin: 0 auto; }
 
+        /* ===== Fotos: individuales y completas (sin recorte) ===== */
         .photo {
-            width: 100%; height: auto; display: block; object-fit: cover; cursor: zoom-in;
-            border: 6px solid #fff; box-shadow: 0 10px 28px rgba(59,42,32,.18); transition: transform .4s ease;
+            width: 100%; height: auto; max-width: 100%; display: block; object-fit: contain; cursor: zoom-in;
+            border: 6px solid #fff; box-shadow: 0 10px 28px rgba(59,42,32,.18);
         }
-        .photo:hover { transform: scale(1.02); }
+        /* Aparición de fotos: suben, crecen y se enfocan */
+        .photo-in { transform: translateY(44px) scale(.94); filter: blur(6px); transition: opacity 1.4s cubic-bezier(.22,1,.36,1), transform 1.4s cubic-bezier(.22,1,.36,1), filter 1.2s ease; }
         .photo-wrap { width: 100%; padding: 0 22px; }
-        .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; padding: 0 22px; }
-        .photo-pair .photo { height: 210px; border-width: 4px; }
+        .photo:not(.loaded) { min-height: 320px; background: var(--beige); }
+        .block.foto { padding: 30px 0; }
 
         /* ===== Padres ===== */
         .script-title { font-family: var(--font-script); font-size: 2.3rem; color: var(--gold); margin-bottom: 26px; line-height: 1.1; }
@@ -241,11 +247,6 @@
         .hotel h4 { font-family: var(--font-title); font-size: 1.15rem; font-weight: 500; color: var(--ink); }
         .hotel a { font-family: var(--font-sans); font-size: .64rem; letter-spacing: 2px; color: var(--gold); text-decoration: none; text-transform: uppercase; font-weight: 600; }
         .hotel a:hover { color: var(--cafe-dark); }
-
-        /* ===== Galería ===== */
-        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
-        .gallery .photo { height: 190px; border-width: 4px; }
-        .gallery .photo.wide { grid-column: span 2; height: 290px; }
 
         /* ===== Vestimenta ===== */
         .swatches { display: flex; flex-wrap: nowrap; justify-content: center; gap: 14px; margin: 22px 0 6px; }
@@ -308,6 +309,7 @@
         body { line-height: 1.6; }
         .column { box-shadow: 0 26px 60px rgba(59,42,32,.16); }
         .block { padding: 66px 32px; }
+        .block.foto { padding: 30px 0; }
 
         /* Marco fino dorado en los bloques café y noche */
         .hero-frame { display: none; }
@@ -355,8 +357,6 @@
         .bank .holder { font-size: 1rem; }
 
         .photo { border-width: 8px; }
-        .gallery .photo { border-width: 5px; }
-        .photo-pair .photo { border-width: 5px; }
 
         .btn, .btn-send { font-size: .84rem; padding: 17px 24px; letter-spacing: 3px; }
         .rsvp-header { font-size: 2.4rem; }
@@ -394,6 +394,114 @@
 
         @media (max-width: 992px) {
             .invitation-container { grid-template-columns: 1fr; max-width: 520px; }
+        }
+
+        /* ==========================================================================
+           OPTIMIZACIÓN PARA CELULAR
+           ========================================================================== */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { -webkit-tap-highlight-color: transparent; }
+        a, button, .btn, select, input, textarea { touch-action: manipulation; }
+        .btn:active, .btn-send:active { transform: scale(.98); }
+        .footer { padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px)); }
+        #audio-btn { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); }
+        #lightbox img { max-width: 96%; max-height: 88vh; max-height: 88svh; }
+
+        /* En pantallas táctiles: sin efectos hover "pegados" y los mapas no atrapan el scroll */
+        @media (hover: none) {
+            .venue:hover { transform: none; box-shadow: 0 8px 24px rgba(59,42,32,.07); }
+            .hotel:hover { transform: none; box-shadow: none; }
+            .envelope-wrapper:hover { transform: none; }
+            #audio-btn:hover { transform: none; background: var(--ivory); color: var(--cafe-dark); }
+            .btn:hover { background: var(--cafe-deep); color: var(--ivory); }
+            .btn.ghost:hover { background: transparent; color: var(--cafe-deep); }
+            .block.cafe .btn:hover { background: var(--ivory); color: var(--cafe-deep); }
+            .btn-send:hover { background: var(--cafe-deep); border-color: var(--cafe-deep); }
+            .map-box iframe { pointer-events: none; }
+        }
+
+        @media (max-width: 600px) {
+            .fade-in-up { transform: translateY(28px); }
+            .sec-reveal { transform: translateY(34px); }
+            .photo-in { transform: translateY(32px) scale(.95); filter: blur(4px); }
+            html { font-size: 16px; }
+            #invitation-content { padding: 0; }
+            .invitation-container { gap: 0; max-width: 100%; }
+            .column { box-shadow: none; }
+            .block { padding: 54px 22px; }
+            .block.foto { padding: 22px 0; }
+            .block.cafe::before, .block.night::before { inset: 12px; }
+            .photo, .photo-wrap .photo { border-width: 6px; }
+            .photo-wrap { padding: 0 18px; }
+
+            /* Sobre */
+            .env-names { margin-bottom: 32px; }
+            .envelope-text { margin-top: 38px; font-size: .74rem; letter-spacing: 4px; }
+
+            /* Portada */
+            .block.hero { min-height: 100vh; min-height: 100svh; padding: 80px 20px 70px; }
+            .hero .full-names { font-size: .72rem; letter-spacing: 2.5px; }
+            .hero .date-line { font-size: 1.5rem; letter-spacing: 4px; }
+            .welcome { font-size: 1.05rem; line-height: 1.85; }
+
+            /* Títulos */
+            .sec-title { font-size: 1.7rem; letter-spacing: 2px; }
+            .script-title { font-size: 2.3rem; }
+            .eyebrow { font-size: .74rem; letter-spacing: 5px; }
+            .save-date { font-size: clamp(1.9rem, 9.6vw, 3rem); }
+            .save-day { font-size: 1.1rem; }
+            .calendar { max-width: 100%; }
+
+            /* Cuenta regresiva */
+            .cd { padding: 60px 14px; }
+            .cd .faltan { font-size: 3rem; }
+            .cd .tbox b { font-size: 2.4rem; }
+            .cd .tbox span { font-size: .62rem; letter-spacing: 2px; }
+            .cd-note { font-size: 1.02rem; }
+
+            /* Lugares */
+            .venue { padding: 34px 18px 28px; }
+            .venue-name { font-size: 1.7rem; }
+            .venue-img { height: 200px; }
+            .map-box { height: 220px; }
+
+            /* Itinerario */
+            .tl-title { font-size: 3.5rem; }
+            .tl-item { max-width: 96%; gap: 10px; }
+            .tl-item > div:last-child { min-width: 0; }
+            .tl-icon { flex-basis: 70px; width: 70px; height: 70px; }
+            .tl-time { font-size: 1.1rem; letter-spacing: 2px; }
+            .tl-event { font-size: .8rem; letter-spacing: 1.8px; }
+            .tl-swirl { height: 44px; }
+
+            /* Hospedaje */
+            .hotel { padding: 16px; gap: 14px; }
+            .hotel .ico { flex-basis: 44px; height: 44px; }
+            .hotel h4 { font-size: 1.12rem; }
+
+            /* Regalos */
+            .gift-card { padding: 26px 16px; }
+            .gift-card h3 { font-size: 1.5rem; }
+            .bank .num { font-size: 1.15rem; letter-spacing: 1px; }
+
+            /* Vestimenta */
+            .swatches { gap: 8px; }
+
+            /* QR y formularios */
+            .qr { width: 150px; height: 150px; }
+            .form-box { padding: 30px 18px; }
+            .rsvp-header { font-size: 2.1rem; }
+            .fg input[type="text"], .fg input[type="number"], .fg select, .fg textarea { font-size: 16px; }
+            .btn, .btn-send { padding: 16px 18px; font-size: .78rem; letter-spacing: 2.5px; }
+            .radios { gap: 14px; }
+        }
+
+        @media (max-width: 380px) {
+            .envelope-wrapper { transform: scale(.86); }
+            .env-names { font-size: 2.5rem; }
+            .block { padding: 50px 18px; }
+            .tl-icon { flex-basis: 60px; width: 60px; height: 60px; }
+            .tl-event { letter-spacing: 1.2px; }
         }
     </style>
 </head>
@@ -457,7 +565,7 @@
                         Con mucha ilusión queremos compartir contigo uno de los días más importantes de nuestras vidas. Después de tantos momentos compartidos, ha llegado el momento de celebrar nuestro amor y comenzar un nuevo capítulo juntos.<br><br>Será un honor contar con tu presencia.
                     </p>
                     <div class="photo-wrap" style="margin-top:34px;">
-                        <img src="assets/1.jpg" class="photo anim-el fade-in-up" onclick="openLightbox(this.src)" onerror="this.parentNode.remove()" alt="Mitzi y Hugo">
+                        <img src="assets/1.jpg" class="photo anim-el photo-in" decoding="async" onclick="openLightbox(this.src)" onerror="this.parentNode.remove()" alt="Mitzi y Hugo">
                     </div>
                 </section>
 
@@ -473,6 +581,13 @@
                             <h4>Padres del novio</h4>
                             <p>Rosa Miranda Gutiérrez<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg><br>Edis Gallegos Baeza<svg class="cross" aria-label="en memoria" role="img"><use href="#cruz"/></svg></p>
                         </div>
+                    </div>
+                </section>
+
+                <!-- FOTO 2 -->
+                <section class="block ivory foto">
+                    <div class="photo-wrap">
+                        <img src="assets/2.jpg" loading="lazy" class="photo anim-el photo-in" decoding="async" onclick="openLightbox(this.src)" onerror="this.parentNode.parentNode.remove()" alt="Mitzi y Hugo">
                     </div>
                 </section>
 
@@ -544,14 +659,10 @@
                     </div>
                 </section>
 
-                <!-- FOTOS 2, 3 y 4 -->
-                <section class="block ivory" style="padding:30px 0;">
-                    <div class="photo-wrap" style="margin-bottom:14px;">
-                        <img src="assets/2.jpg" class="photo anim-el fade-in-up" onclick="openLightbox(this.src)" onerror="this.parentNode.remove()" alt="Novios">
-                    </div>
-                    <div class="photo-pair">
-                        <img src="assets/3.jpg" class="photo anim-el fade-in-up" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Momento">
-                        <img src="assets/4.jpg" class="photo anim-el fade-in-up" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Momento" style="transition-delay:.15s;">
+                <!-- FOTO 3 -->
+                <section class="block ivory foto">
+                    <div class="photo-wrap">
+                        <img src="assets/3.jpg" loading="lazy" class="photo anim-el photo-in" decoding="async" onclick="openLightbox(this.src)" onerror="this.parentNode.parentNode.remove()" alt="Mitzi y Hugo">
                     </div>
                 </section>
 
@@ -693,10 +804,10 @@
                     </div>
                 </section>
 
-                <!-- FOTO 5 -->
-                <section class="block ivory" style="padding:30px 0;">
+                <!-- FOTO 4 -->
+                <section class="block ivory foto">
                     <div class="photo-wrap">
-                        <img src="assets/5.jpg" class="photo anim-el fade-in-up" onclick="openLightbox(this.src)" onerror="this.parentNode.remove()" alt="Momento">
+                        <img src="assets/4.jpg" loading="lazy" class="photo anim-el photo-in" decoding="async" onclick="openLightbox(this.src)" onerror="this.parentNode.parentNode.remove()" alt="Mitzi y Hugo">
                     </div>
                 </section>
 
@@ -729,19 +840,14 @@
             <!-- ================= COLUMNA 3 ================= -->
             <div class="column">
 
-                <!-- HISTORIA / GALERÍA -->
+                <!-- HISTORIA + FOTO 5 -->
                 <section class="block ivory">
                     <p class="eyebrow anim-el fade-in-up">Mitzi &amp; Hugo</p>
                     <h2 class="sec-title shine anim-el fade-in-up">Nuestra historia</h2>
                     <div class="divider anim-el fade-in-up"><i class="fa-solid fa-camera" style="font-size:.9rem;"></i></div>
-                    <p class="anim-el fade-in-up" style="font-style:italic; margin-bottom:22px;">Coleccionando momentos inolvidables...</p>
-                    <div class="gallery anim-el fade-in-up">
-                        <img src="assets/6.jpg" class="photo" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Historia">
-                        <img src="assets/7.jpg" class="photo" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Historia">
-                        <img src="assets/8.jpg" class="photo wide" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Historia">
-                        <img src="assets/9.jpg" class="photo" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Historia">
-                        <img src="assets/10.jpg" class="photo" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Historia">
-                        <img src="assets/11.jpg" class="photo wide" onclick="openLightbox(this.src)" onerror="this.remove()" alt="Historia">
+                    <p class="anim-el fade-in-up" style="font-style:italic; margin-bottom:26px;">Coleccionando momentos inolvidables...</p>
+                    <div class="photo-wrap" style="padding:0;">
+                        <img src="assets/5.jpg" loading="lazy" class="photo anim-el photo-in" decoding="async" onclick="openLightbox(this.src)" onerror="this.parentNode.remove()" alt="Mitzi y Hugo">
                     </div>
                 </section>
 
@@ -790,6 +896,13 @@
                             <p class="holder">Mitzi Guadalupe Madrigal Altunar</p>
                         </div>
                         <button type="button" class="btn ghost" id="copy-btn" onclick="copyText('bank-num','copy-btn','Copiar número')"><i class="fa-regular fa-copy"></i> Copiar número</button>
+                    </div>
+                </section>
+
+                <!-- FOTO 6 -->
+                <section class="block ivory foto">
+                    <div class="photo-wrap">
+                        <img src="assets/6.jpg" loading="lazy" class="photo anim-el photo-in" decoding="async" onclick="openLightbox(this.src)" onerror="this.parentNode.parentNode.remove()" alt="Mitzi y Hugo">
                     </div>
                 </section>
 
@@ -921,12 +1034,33 @@
                 content.style.visibility = 'visible';
                 content.style.opacity = '1';
                 audioBtn.style.display = 'flex';
+                startReveal();
                 setTimeout(() => { screen.style.display = 'none'; }, 1000);
             }, 900);
         }
         function toggleAudio() {
             if (audio.paused) { audio.play(); audioIcon.className = 'fa-solid fa-pause'; }
             else { audio.pause(); audioIcon.className = 'fa-solid fa-music'; }
+        }
+
+        /* --- Animaciones al scroll (arrancan al abrir el sobre) --- */
+        function startReveal() {
+            const els = document.querySelectorAll('.anim-el, .sec-reveal');
+            if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('visible')); return; }
+            const show = (t) => t.classList.add('visible');
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const t = entry.target;
+                    io.unobserve(t);
+                    if (t.tagName === 'IMG' && !t.complete) {
+                        // la foto aparece (con su animación) hasta que termina de cargar
+                        t.addEventListener('load', () => { t.classList.add('loaded'); requestAnimationFrame(() => show(t)); }, { once: true });
+                        t.addEventListener('error', () => show(t), { once: true });
+                    } else { t.classList.add('loaded'); show(t); }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
+            els.forEach((e) => io.observe(e));
         }
 
         /* --- Lightbox --- */
@@ -967,11 +1101,8 @@
 
         document.addEventListener('DOMContentLoaded', function () {
 
-            /* Animaciones al scroll */
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
-            }, { threshold: 0.12 });
-            document.querySelectorAll('.anim-el').forEach((el) => observer.observe(el));
+            /* Secciones que aparecen al hacer scroll (excepto portada y bloques de foto) */
+            document.querySelectorAll('.block:not(.hero):not(.foto)').forEach((el) => el.classList.add('sec-reveal'));
 
             renderCalendar(2027, 1, 13);
 
