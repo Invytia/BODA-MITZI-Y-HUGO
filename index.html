@@ -283,10 +283,29 @@
         }
         .fg input:focus, .fg select:focus, .fg textarea:focus { border-bottom-color: var(--gold); }
 
-        #paseSection { padding-bottom: 22px; border-bottom: 1px dashed rgba(184,146,74,.6); margin-bottom: 24px; display: none; }
-        #paseSection .lbl { font-family: var(--font-sans); font-size: .7rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
-        #guestNameDisplay { font-size: 1.7rem; margin: 6px 0; }
-        #guestPassesDisplay { font-weight: 700; color: var(--gold); font-size: 1.4rem; }
+        /* ===== Pase nominal (ticket) ===== */
+        .ticket { display: none; position: relative; width: 100%; margin: 0 0 32px; filter: drop-shadow(0 16px 26px rgba(59,42,32,.22)); }
+        .tk-top { position: relative; padding: 36px 22px 30px; text-align: center; color: var(--ivory); border-radius: 8px 8px 0 0; background: linear-gradient(165deg, #9A7A62 0%, #7C5E48 55%, #6A4E3B 100%); }
+        .tk-top::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(228,207,160,.5); border-radius: 4px; pointer-events: none; }
+        .tk-eyebrow { font-family: var(--font-sans); font-size: .72rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold-light); }
+        .tk-couple { font-family: var(--font-script); font-size: 3.3rem; line-height: 1.05; margin: 10px 0 4px; text-shadow: 0 2px 10px rgba(0,0,0,.2); }
+        .tk-date { font-family: var(--font-title); font-size: 1.05rem; letter-spacing: 6px; color: var(--gold-light); }
+        .tk-perf { position: relative; height: 28px; background: var(--ivory); }
+        .tk-perf::before, .tk-perf::after { content: ""; position: absolute; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--beige); }
+        .tk-perf::before { left: -14px; }
+        .tk-perf::after { right: -14px; }
+        .tk-perf i { position: absolute; left: 22px; right: 22px; top: 13px; height: 2px; background-image: linear-gradient(to right, rgba(184,146,74,.8) 50%, transparent 0); background-size: 12px 2px; }
+        .tk-body { background: var(--ivory); padding: 8px 24px 30px; text-align: center; }
+        .tk-lbl { font-family: var(--font-sans); font-size: .72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+        .tk-name { font-family: var(--font-title); font-weight: 500; font-size: 1.75rem; line-height: 1.28; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); margin: 12px 0 22px; overflow-wrap: anywhere; }
+        .tk-seats { display: inline-flex; flex-direction: column; align-items: center; min-width: 210px; padding: 12px 30px 14px; border-top: 1px solid rgba(184,146,74,.55); border-bottom: 1px solid rgba(184,146,74,.55); }
+        .tk-seats b { font-family: var(--font-title); font-weight: 400; font-size: 3.6rem; line-height: 1; color: var(--gold); }
+        .tk-seats span { font-family: var(--font-sans); font-size: .74rem; letter-spacing: 3px; text-transform: uppercase; color: var(--cafe-dark); margin-top: 8px; font-weight: 500; }
+        .tk-icons { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .tk-icons i { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: .78rem; }
+        .tk-note { font-size: .86rem; line-height: 1.65; font-style: italic; color: #7A6A5D; margin-top: 20px; }
+        .tk-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 22px; background: var(--cafe-deep); color: var(--gold-light); border-radius: 0 0 8px 8px; font-family: var(--font-sans); font-size: .66rem; letter-spacing: 3px; text-transform: uppercase; }
+        .tk-foot b { font-family: var(--font-title); font-weight: 500; font-size: 1.3rem; letter-spacing: 3px; color: var(--ivory); margin-left: 8px; }
 
         .guest-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid #E6DDCD; }
         .guest-row .nm { flex: 1; min-width: 130px; font-size: 1rem; text-align: left; }
@@ -486,6 +505,13 @@
 
             /* Vestimenta */
             .swatches { gap: 8px; }
+
+            /* Pase */
+            .tk-couple { font-size: 2.9rem; }
+            .tk-name { font-size: 1.45rem; letter-spacing: 1px; }
+            .tk-body { padding: 8px 18px 26px; }
+            .tk-foot { font-size: .6rem; letter-spacing: 2px; padding: 14px 16px; }
+            .tk-foot b { font-size: 1.15rem; }
 
             /* QR y formularios */
             .qr { width: 150px; height: 150px; }
@@ -930,23 +956,31 @@
 
                 <!-- RSVP + BUENOS DESEOS -->
                 <section class="block beige">
+                    <!-- PASE NOMINAL (se muestra solo con ?id=n) -->
+                    <div class="ticket anim-el fade-in-up" id="pase-ticket" aria-live="polite">
+                        <div class="tk-top">
+                            <p class="tk-eyebrow">Invitación personal</p>
+                            <p class="tk-couple">Mitzi &amp; Hugo</p>
+                            <p class="tk-date">13 · 02 · 2027</p>
+                        </div>
+                        <div class="tk-perf"><i></i></div>
+                        <div class="tk-body">
+                            <p class="tk-lbl">Pase nominal para</p>
+                            <h3 class="tk-name" id="tkName">Invitado</h3>
+                            <div class="tk-seats"><b id="tkSeats">1</b><span id="tkSeatsLbl">lugar reservado</span></div>
+                            <div class="tk-icons" id="tkIcons"></div>
+                            <p class="tk-note">Queremos compartir este día tan especial con las personas que amamos, por eso estos lugares han sido reservados especialmente para ti.<br>(Los boletos son únicos e intransferibles. Gracias por tu comprensión.)</p>
+                        </div>
+                        <div class="tk-foot"><span>Pase No.<b id="tkNum">001</b></span><span>Personal</span></div>
+                    </div>
+
                     <div class="form-box anim-el fade-in-up">
                         <h2 class="rsvp-header">R.S.V.P.</h2>
                         <p class="rsvp-sub">Confirmación de asistencia</p>
 
-                        <div id="paseSection">
-                            <p class="lbl">Pase personal</p>
-                            <h2 id="guestNameDisplay">Invitado</h2>
-                            <p style="font-size:1.05rem;">Lugares reservados: <span id="guestPassesDisplay"></span></p>
-                            <p style="font-size:.85rem; line-height:1.6; margin-top:14px; font-style:italic;">
-                                Queremos compartir este día tan especial con las personas que amamos, por eso los lugares han sido reservados especialmente para cada invitado.<br>
-                                <span style="font-size:.75rem; color:#7A6A5D;">(Los boletos son únicos e intransferibles. Gracias por tu comprensión.)</span>
-                            </p>
-                        </div>
-
                         <form id="rsvpForm" onsubmit="return false;">
                             <div id="genericRSVPInputs">
-                                <div class="fg">
+                                <div class="fg" id="fgNombre">
                                     <label class="t" for="rsvpNombre">Nombre completo</label>
                                     <input type="text" id="rsvpNombre" placeholder="Escribe tu nombre completo" autocomplete="name">
                                 </div>
@@ -958,13 +992,11 @@
                                         <option value="No">Lamento no poder acompañarlos</option>
                                     </select>
                                 </div>
-                                <div class="fg">
+                                <div class="fg" id="fgPersonas">
                                     <label class="t" for="rsvpPersonas">Número de personas</label>
                                     <input type="number" id="rsvpPersonas" min="1" max="10" value="1">
                                 </div>
                             </div>
-
-                            <div id="dynamicGuestList"></div>
 
                             <button type="button" id="rsvpBtn" onclick="sendRSVP()" class="btn-send"><i class="fa-solid fa-check"></i> Confirmar asistencia</button>
                             <div id="rsvpStatus" class="status" role="status"></div>
@@ -1004,7 +1036,7 @@
            ===================================================================== */
         const CONFIG = {
             // URL del Web App de Apps Script (termina en /exec). Si se deja vacía, solo se usa WhatsApp.
-            APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzCMigIZJXMMasLL5jowe10B7JxlV-I_cZblr0RTEJp7lGegfEcIzdzUHVznewOVi6WYg/exec",
+            APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwlQYd-Q9K2u5c27H4CXOCEXwa0wLxy3y4xKPhCAsBNH0Kx9rOJkVAGJ1ZwvDAYVqJD/exec",
             WHATSAPP: "529171170171",
             ABRIR_WHATSAPP: true,                 // además de guardar en Sheets, abre WhatsApp con el mensaje
             FECHA_LIMITE_TEXTO: "",               // ej. "10 de enero" -> muestra "CONFIRMAR ANTES DEL 10 DE ENERO"
@@ -1012,9 +1044,139 @@
             GALERIA_URL: "https://drive.google.com/drive/folders/10mt6-BLV8H25TazQVNniD4qln0TQMac2?usp=sharing"
         };
 
-        // Lista de invitados con pase personalizado (opcional). Uso: ?id=1
-        // Ejemplo: "1": { inv: "Familia Pérez", pases: 3, nombres: ["Juan Pérez","Ana Pérez","Luis Pérez"] }
-        const listaInvitados = {};
+        // ===== SISTEMA DE PASES NOMINALES · INVYTIA =====
+        // Cada invitado entra con su liga personal:  .../BODA-MITZI-Y-HUGO/?id=N
+        // IDs consecutivos (Hoja 1: 1-74 · Hoja 2: 75-129). Sin ?id se muestra el formulario genérico.
+        const listaInvitados = {
+            "1": { inv: "SR. WILBERT GALLEGOS MIRANDA", pases: 2 },
+            "2": { inv: "SR. CRISTIAN MARTIN GALLEGOS MIRANDA", pases: 3 },
+            "3": { inv: "JOVEN AXEL MARTIN GALLEGOS", pases: 1 },
+            "4": { inv: "SR. DOMINGO MIRANDA Y FAMILIA", pases: 6 },
+            "5": { inv: "SRA ESPERANZA GUTIERREZ", pases: 1 },
+            "6": { inv: "SR. MIGUEL MIRANDA Y FAMILIA", pases: 5 },
+            "7": { inv: "FAMILIA JIMENEZ GALLEGOS", pases: 2 },
+            "8": { inv: "SRA. FLOR JIMENEZ GALLEGOS", pases: 1 },
+            "9": { inv: "SRA. NAYELI JIMENEZ GALLEGOS", pases: 1 },
+            "10": { inv: "SRA. NANCY JIMENEZ GALLEGOS Y ESPOSO", pases: 2 },
+            "11": { inv: "SRA. BEATRIZ MIRANDA", pases: 1 },
+            "12": { inv: "SRA. PATRICIA MIRANDA", pases: 1 },
+            "13": { inv: "SRA. ROSAURA LEON MIRANDA", pases: 1 },
+            "14": { inv: "SR. VICTOR GALLEGOS", pases: 1 },
+            "15": { inv: "SRA. RAMONA BAEZA", pases: 1 },
+            "16": { inv: "SRA. ANTONIA GALLEGOS", pases: 1 },
+            "17": { inv: "SR. LUIS GALLEGOS Y FAMILIA", pases: 3 },
+            "18": { inv: "SRA. LILIANA GALLEGOS Y FAMILIA", pases: 3 },
+            "19": { inv: "SR. SERGIO GALLEGOS", pases: 2 },
+            "20": { inv: "FAMILIA HERNANDEZ CHABLE", pases: 2 },
+            "21": { inv: "SR. ALEJANDRO HERNANDEZ CHABLE", pases: 2 },
+            "22": { inv: "SRA. CLAUDIA GALLEGOS", pases: 2 },
+            "23": { inv: "SR. RAZIEL GALLEGOS Y FAMILIA", pases: 4 },
+            "24": { inv: "FAMILIA MORALES GALLEGOS", pases: 2 },
+            "25": { inv: "SR. RAUL GALLEGOS", pases: 1 },
+            "26": { inv: "SR. ALEJANDRO OVANDO Y ESPOSA", pases: 2 },
+            "27": { inv: "FAMILIA MENDEZ VERA", pases: 4 },
+            "28": { inv: "FAMILIA MENDEZ GALLEGOS", pases: 4 },
+            "29": { inv: "FAMILIA CADENAS MUÑOZ", pases: 2 },
+            "30": { inv: "DR. WINSTON MOSQUEDA", pases: 1 },
+            "31": { inv: "DRA. GABRIELA AGUILAR", pases: 2 },
+            "32": { inv: "DRA. MARIA FERNANDA GOMEZ", pases: 1 },
+            "33": { inv: "FAMILIA PARRA GARCIA", pases: 2 },
+            "34": { inv: "DR. MENDEZ BASULTO", pases: 2 },
+            "35": { inv: "DR. TRINO MIRANDA", pases: 1 },
+            "36": { inv: "DR. JAIME HERNANDEZ Y ESPOSA", pases: 2 },
+            "37": { inv: "DR. FREDY FERNANDEZ", pases: 1 },
+            "38": { inv: "FAMILIA GORDILLO PEREZ", pases: 2 },
+            "39": { inv: "DR. OSCAR ESQUIVEL", pases: 1 },
+            "40": { inv: "DR. ALEJANDRO THOMAS", pases: 1 },
+            "41": { inv: "DR. EDUARDO HERNANDEZ ITURBIDE", pases: 2 },
+            "42": { inv: "FAMILIA CAMPOS MORA", pases: 2 },
+            "43": { inv: "DR. JAVIER DE LA CRUZ", pases: 2 },
+            "44": { inv: "DR. CARLOS BECERRA", pases: 2 },
+            "45": { inv: "DRA. JESSICA DIONISIO", pases: 1 },
+            "46": { inv: "DR. ADAN CORDOVA", pases: 1 },
+            "47": { inv: "DR. JAVIER DE LA CRUZ", pases: 2 },
+            "48": { inv: "DR. SERGIO DEL MORAL", pases: 2 },
+            "49": { inv: "DR. FREDDY ALVARADO", pases: 1 },
+            "50": { inv: "DR. ANDRES RODRIGUEZ ARIAS", pases: 1 },
+            "51": { inv: "DR. JAVIER TEJEDA", pases: 1 },
+            "52": { inv: "DRA. MIRNA MARTINEZ LEDEZMA", pases: 1 },
+            "53": { inv: "SR. ELIAS CALLES", pases: 1 },
+            "54": { inv: "DRA. COPANY MARTINEZ", pases: 2 },
+            "55": { inv: "DR. JUAN VANOYE GARRIDO", pases: 2 },
+            "56": { inv: "SRA. YADIRA MENDEZ", pases: 2 },
+            "57": { inv: "DR. ALEJANDRO IZAGUIRRE", pases: 2 },
+            "58": { inv: "DR. CHARBEL LUGO", pases: 2 },
+            "59": { inv: "DR. ISRAEL TRUJILLO", pases: 2 },
+            "60": { inv: "DR. ALFONSO ACOSTA", pases: 1 },
+            "61": { inv: "SR. LUIS ARMANDO HERNANDEZ CALLES", pases: 1 },
+            "62": { inv: "SR. MAXIMILIANO ACOSTA", pases: 1 },
+            "63": { inv: "SR. ELEAZAR JIMENEZ", pases: 2 },
+            "64": { inv: "DR. EDWIN HERNANDEZ", pases: 1 },
+            "66": { inv: "SRA. MINELIA MEDINA", pases: 1 },
+            "67": { inv: "DR. CRISTIAN SAN ROMAN", pases: 1 },
+            "68": { inv: "DR. OLIVER FLORES", pases: 2 },
+            "69": { inv: "SR. DANTE PALMA", pases: 1 },
+            "70": { inv: "DR. JAIR TORRANO", pases: 2 },
+            "71": { inv: "SR. JULIO DAGDUG", pases: 1 },
+            "72": { inv: "DR. RICHARD", pases: 1 },
+            "73": { inv: "DRA. RUBI GUILLEN", pases: 2 },
+            "74": { inv: "SRITA. EMILIA LÓPEZ", pases: 1 },
+            "75": { inv: "SRA. GUADALUPE ALTUNAR MENDEZ", pases: 1 },
+            "76": { inv: "SRA. NOEMI DEL CARMEN ALTUNAR MENDEZ", pases: 1 },
+            "77": { inv: "FAMILIA ALTUNAR MENDEZ", pases: 3 },
+            "78": { inv: "FAMILIA LOPEZ CRIVELLI", pases: 4 },
+            "79": { inv: "FAMILIA CRIVELLI COLORADO", pases: 4 },
+            "80": { inv: "FAMILIA CARRILLO RAMOS", pases: 3 },
+            "81": { inv: "FAMILIA CARRILLO FRIAS", pases: 3 },
+            "82": { inv: "FAMILIA MADRIGAL MENDOZA", pases: 2 },
+            "83": { inv: "SR. LUIS ENRIQUE MADRIGAL MENDOZA Y SRITA ELIANA MADRIGAL", pases: 2 },
+            "84": { inv: "FAMILIA MADRIGAL GONZALEZ", pases: 3 },
+            "85": { inv: "FAMILIA DE LA CRUZ ALTUNAR", pases: 3 },
+            "86": { inv: "FAMILIA ESQUINCA MAY", pases: 5 },
+            "87": { inv: "FAMILIA MAY ACOSTA", pases: 2 },
+            "88": { inv: "SRA. JULIA VELAZQUEZ", pases: 1 },
+            "89": { inv: "SR. JOSE ADELFO CADENAS VELAZQUEZ", pases: 1 },
+            "90": { inv: "FAMILIA CADENAS PASTOR", pases: 4 },
+            "91": { inv: "FAMILIA ROSELLO BRINDIS", pases: 2 },
+            "92": { inv: "FAMILIA RUIZ HERRERA", pases: 4 },
+            "93": { inv: "FAMILIA OCAÑA MENDEZ", pases: 2 },
+            "94": { inv: "FAMILIA VIDAL CALLES", pases: 4 },
+            "95": { inv: "FAMILIA CAMACHO PEREYRA", pases: 2 },
+            "96": { inv: "FAMILIA MARSHALL MEJIA", pases: 2 },
+            "97": { inv: "FAMILIA ABURTO VAZQUEZ", pases: 2 },
+            "98": { inv: "FAMILIA PALAVICCINI VERA", pases: 2 },
+            "99": { inv: "DRA. HILDA VALERIA DE LA CRUZ", pases: 1 },
+            "100": { inv: "DRA. JANINA GARCIA RAMIREZ", pases: 1 },
+            "101": { inv: "DR. JONATAN BAUTISTA", pases: 1 },
+            "102": { inv: "DRA. MARTHA ELENA SOLIS", pases: 2 },
+            "103": { inv: "DRA. ITZEL DE LA O HERNANDEZ", pases: 2 },
+            "104": { inv: "DRA. DANIA JAQUELINE LÓPEZ", pases: 2 },
+            "105": { inv: "SRITA. LILY PAOLA SANCHEZ", pases: 1 },
+            "106": { inv: "SRITA. GABRIELA ROMERO MORALES", pases: 1 },
+            "107": { inv: "DRA. ZAIRA CRUZ", pases: 2 },
+            "108": { inv: "FAMILIA LOZANO OCHOA", pases: 3 },
+            "109": { inv: "DRA. ALEJANDRA SANCHEZ DAMIAN", pases: 2 },
+            "110": { inv: "DRA. ARANTXA LARA", pases: 1 },
+            "111": { inv: "DR. IGNACIO CORDOVA", pases: 2 },
+            "112": { inv: "DRA. ROSAURA PULIDO", pases: 1 },
+            "113": { inv: "DRA. MARIA JOSE GALVAN", pases: 1 },
+            "114": { inv: "SR. JOSE LEONARDO RAMON", pases: 2 },
+            "115": { inv: "SR. JORGE RODRIGUEZ", pases: 1 },
+            "116": { inv: "SR. ENRIQUE TEJEDA CADENAS", pases: 1 },
+            "117": { inv: "DRA. NINOCHKA ZURITA", pases: 1 },
+            "118": { inv: "FAMILIA AVILES DOMINGUEZ", pases: 2 },
+            "119": { inv: "SRA. MIRIAM SOTO", pases: 2 },
+            "120": { inv: "SR. ADALBERTO VAZQUEZ", pases: 2 },
+            "121": { inv: "MTRA. ILDA VALENCIA", pases: 2 },
+            "122": { inv: "SRA. LETICIA PASTOR DE DE LA FUENTE", pases: 2 },
+            "123": { inv: "SRA. ROSARIO MENDOZA HERNANDEZ", pases: 2 },
+            "124": { inv: "SR. JUAN DE JESUS RODRIGUEZ MALDONADO", pases: 1 },
+            "125": { inv: "SRA. OLGA MALDONADO", pases: 1 },
+            "126": { inv: "MTRO. DANIEL GONZALEZ", pases: 1 },
+            "127": { inv: "MTRA. JOSEFA DOMINGUEZ ARCIA", pases: 2 },
+            "128": { inv: "FAMILIA GARCIA DE LA FUENTE", pases: 2 },
+            "129": { inv: "SRITA. KARLA CASTILLO", pases: 1 }
+        };
 
         const $ = (id) => document.getElementById(id);
         const apiOk = () => CONFIG.APPS_SCRIPT_URL && !CONFIG.APPS_SCRIPT_URL.startsWith("PEGA");
@@ -1112,47 +1274,11 @@
             /* Fecha límite (opcional) */
             if (CONFIG.FECHA_LIMITE_TEXTO) { const d = $('deadlineText'); d.textContent = 'Confirmar antes del ' + CONFIG.FECHA_LIMITE_TEXTO; d.style.display = 'block'; }
 
-            /* Pase personalizado por URL */
-            const params = new URLSearchParams(window.location.search);
-            const guestId = params.get('id');
-            let invitado = params.get('invitado');
-            let pases = params.get('pases') || params.get('p');
-            let nombres = [];
-
-            if (guestId && listaInvitados[guestId]) {
-                const g = listaInvitados[guestId];
-                invitado = g.inv; pases = g.pases; nombres = g.nombres;
-            } else if (params.get('nombres')) {
-                nombres = params.get('nombres').split(',').map((s) => s.trim()).filter(Boolean);
-            }
-            window.__guestId = guestId || '';
-
-            if (pases) {
-                $('paseSection').style.display = 'block';
-                $('guestNameDisplay').textContent = invitado || 'Pase especial';
-                $('guestPassesDisplay').textContent = pases;
-            }
-
-            if (nombres.length) {
-                const list = $('dynamicGuestList');
-                const title = document.createElement('label');
-                title.className = 't';
-                title.style.cssText = 'font-family:var(--font-sans);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px;text-align:left;';
-                title.textContent = 'Selecciona quiénes asisten:';
-                list.appendChild(title);
-                nombres.forEach((n, i) => {
-                    const row = document.createElement('div'); row.className = 'guest-row';
-                    const nm = document.createElement('span'); nm.className = 'nm rsvp-name-ext'; nm.textContent = n;
-                    const rad = document.createElement('div'); rad.className = 'radios';
-                    ['Sí', 'No'].forEach((v) => {
-                        const l = document.createElement('label');
-                        const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'asistencia_' + i; inp.value = v;
-                        l.appendChild(inp); l.appendChild(document.createTextNode(' ' + v)); rad.appendChild(l);
-                    });
-                    row.appendChild(nm); row.appendChild(rad); list.appendChild(row);
-                });
-                $('genericRSVPInputs').style.display = 'none';
-            }
+            /* Pase nominal por URL (?id=n) */
+            const rawId = (new URLSearchParams(window.location.search).get('id') || '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+            const g = listaInvitados[rawId];
+            window.__guest = g ? { id: Number(rawId), inv: g.inv, pases: g.pases } : null;
+            if (window.__guest) setupGuest(window.__guest);
 
             /* Cuenta atrás */
             const target = new Date(CONFIG.EVENTO).getTime();
@@ -1167,33 +1293,47 @@
             }, 1000);
         });
 
+        /* --- Pase nominal: tarjeta + formulario ligado al pase --- */
+        function setupGuest(g) {
+            const n = g.pases;
+            $('tkName').textContent = g.inv;
+            $('tkSeats').textContent = n;
+            $('tkSeatsLbl').textContent = n === 1 ? 'lugar reservado' : 'lugares reservados';
+            $('tkNum').textContent = String(g.id).padStart(3, '0');
+            const icons = $('tkIcons');
+            for (let i = 0; i < Math.min(n, 8); i++) { const s = document.createElement('i'); s.className = 'fa-solid fa-user'; icons.appendChild(s); }
+            $('pase-ticket').style.display = 'block';
+
+            // El nombre ya viene en el pase
+            $('fgNombre').style.display = 'none';
+            $('wishesName').value = g.inv;
+
+            // Cuántas personas asistirán (máximo = pases asignados)
+            const box = $('fgPersonas');
+            if (n === 1) { box.style.display = 'none'; return; }
+            box.innerHTML = '<label class="t" for="rsvpPersonas">¿Cuántas personas asistirán?</label><select id="rsvpPersonas"></select>';
+            const sel = $('rsvpPersonas');
+            for (let i = n; i >= 1; i--) { const o = document.createElement('option'); o.value = i; o.textContent = i + (i === 1 ? ' persona' : ' personas'); sel.appendChild(o); }
+            box.style.display = 'none';
+            $('rsvpAsistencia').addEventListener('change', function () { box.style.display = this.value === 'Sí' ? 'block' : 'none'; });
+        }
+
         /* --- RSVP --- */
         function sendRSVP() {
             const status = $('rsvpStatus'), btn = $('rsvpBtn');
-            const listRows = document.querySelectorAll('#dynamicGuestList .rsvp-name-ext');
-            let payload, waText;
+            const g = window.__guest;
+            const nombre = g ? g.inv : $('rsvpNombre').value.trim();
+            const resp = $('rsvpAsistencia').value;
+            if (!nombre || !resp) { setStatus(status, 'err', g ? 'Por favor selecciona tu respuesta.' : 'Por favor escribe tu nombre y selecciona tu respuesta.'); return; }
 
-            if (listRows.length) {
-                const asistentes = []; let completo = true;
-                listRows.forEach((el, i) => {
-                    const sel = document.querySelector('input[name="asistencia_' + i + '"]:checked');
-                    if (!sel) completo = false; else asistentes.push({ nombre: el.textContent.trim(), asistencia: sel.value });
-                });
-                if (!completo) { setStatus(status, 'err', 'Por favor selecciona si asiste o no cada persona de la lista.'); return; }
-                const inv = $('guestNameDisplay').textContent;
-                payload = { tipo: 'rsvp', idPase: window.__guestId, invitado: inv, pases: $('guestPassesDisplay').textContent, asistentes };
-                const si = asistentes.filter((a) => a.asistencia === 'Sí').map((a) => a.nombre);
-                const no = asistentes.filter((a) => a.asistencia === 'No').map((a) => a.nombre);
-                waText = '¡Hola! Somos *' + inv + '* y aquí está nuestra confirmación para la boda de Mitzi y Hugo:\n\n';
-                if (si.length) waText += '✅ *Asistirán con gusto:*\n- ' + si.join('\n- ') + '\n\n';
-                if (no.length) waText += '❌ *Lamentablemente no podrán asistir:*\n- ' + no.join('\n- ') + '\n\n';
-            } else {
-                const nombre = $('rsvpNombre').value.trim(), resp = $('rsvpAsistencia').value;
-                const personas = Math.max(1, parseInt($('rsvpPersonas').value, 10) || 1);
-                if (!nombre || !resp) { setStatus(status, 'err', 'Por favor escribe tu nombre y selecciona tu respuesta.'); return; }
-                payload = { tipo: 'rsvp', idPase: window.__guestId, invitado: nombre, pases: resp === 'Sí' ? personas : 0, asistentes: [{ nombre, asistencia: resp }] };
-                waText = 'Hola, soy *' + nombre + '*.\n\nQuiero confirmar mi respuesta a la boda de Mitzi y Hugo: *' + (resp === 'Sí' ? '¡Sí, asistiré con gusto! (' + personas + ' persona' + (personas > 1 ? 's' : '') + ')' : 'Lamento no poder asistir') + '*\n\n';
+            let personas = 0;
+            if (resp === 'Sí') {
+                personas = Math.max(1, parseInt($('rsvpPersonas').value, 10) || 1);
+                if (g) personas = g.pases === 1 ? 1 : Math.min(personas, g.pases);
             }
+            const payload = { tipo: 'rsvp', idPase: g ? g.id : 0, invitado: nombre, pases: g ? g.pases : '', respuesta: resp, personas };
+            const detalle = resp === 'Sí' ? '¡Sí, asistiré con gusto! (' + personas + ' persona' + (personas > 1 ? 's' : '') + ')' : 'Lamento no poder asistir';
+            const waText = (g ? '¡Hola! Somos *' + nombre + '* (Pase No. ' + g.id + ').' : 'Hola, soy *' + nombre + '*.') + '\n\nQuiero confirmar mi respuesta a la boda de Mitzi y Hugo: *' + detalle + '*\n\n';
 
             btn.disabled = true;
             if (CONFIG.ABRIR_WHATSAPP) openWhatsApp(waText);   // sincrónico con el clic para evitar bloqueo de pop-ups
@@ -1211,7 +1351,7 @@
             const nombre = $('wishesName').value.trim(), msg = $('wishesText').value.trim();
             if (!msg) { setStatus(status, 'err', 'Por favor escribe un mensaje primero.'); return; }
             btn.disabled = true;
-            const payload = { tipo: 'deseo', nombre: nombre || 'Anónimo', mensaje: msg };
+            const payload = { tipo: 'deseo', idPase: window.__guest ? window.__guest.id : 0, nombre: nombre || 'Anónimo', mensaje: msg };
             postToSheet(payload).then((ok) => {
                 btn.disabled = false;
                 if (ok) { setStatus(status, 'ok', '¡Gracias! Tu mensaje ya está en nuestro libro de firmas.'); $('wishesText').value = ''; }
