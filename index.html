@@ -7,6 +7,12 @@
     <meta name="description" content="Mitzi y Hugo se casan el 13 de febrero de 2027. Te invitamos a celebrar con nosotros.">
     <meta name="theme-color" content="#7C5E48">
 
+    <!-- Vista previa al compartir el link -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Boda de Mitzi y Hugo">
+    <meta property="og:description" content="13 de febrero de 2027. Te invitamos a celebrar con nosotros.">
+    <meta property="og:image" content="https://invytia.github.io/BODA-MITZI-Y-HUGO/assets/preview.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -1046,7 +1052,7 @@
 
         // ===== SISTEMA DE PASES NOMINALES · INVYTIA =====
         // Cada invitado entra con su liga personal:  .../BODA-MITZI-Y-HUGO/?id=N
-        // IDs consecutivos (Hoja 1: 1-74 · Hoja 2: 75-130). Sin ?id se muestra el formulario genérico.
+        // IDs consecutivos (Hoja 1: 1-74 · Hoja 2: 75-130) · Nuevos: 131-134. Sin ?id se muestra el formulario genérico.
         const listaInvitados = {
             "1": { inv: "SR. WILBERT GALLEGOS MIRANDA", pases: 2 },
             "2": { inv: "SR. CRISTIAN MARTIN GALLEGOS MIRANDA", pases: 3 },
@@ -1176,7 +1182,11 @@
             "127": { inv: "MTRA. JOSEFA DOMINGUEZ ARCIA", pases: 2 },
             "128": { inv: "FAMILIA GARCIA DE LA FUENTE", pases: 2 },
             "129": { inv: "SRITA. KARLA CASTILLO", pases: 1 },
-            "130": { inv: "SRITA. ROSA ISELA CRUZ", pases: 1 }
+            "130": { inv: "SRITA. ROSA ISELA CRUZ", pases: 1 },
+            "131": { inv: "DR. RAMÓN CORNELIO", pases: 1 },
+            "132": { inv: "DRA. ANAHÍ LARA", pases: 1 },
+            "133": { inv: "SRA. SARA ALTUNAR", pases: 3 },
+            "134": { inv: "ARQ. RICARDO PÉREZ GARCÍA", pases: 2 }
         };
 
         const $ = (id) => document.getElementById(id);
